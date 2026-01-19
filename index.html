@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bridge - Connecting Investors & Business People</title>
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="public/css/main.css">
+    <link rel="stylesheet" href="public/css/auth.css">
+    <link rel="stylesheet" href="public/css/dashboard.css">
+    <link rel="stylesheet" href="public/css/responsive.css">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+    <!-- Loading Spinner -->
+    <div id="loading-spinner" class="loading-overlay">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav id="navbar" class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-bridge"></i>
+                <span>Bridge</span>
+            </div>
+            <div class="nav-menu">
+                <div id="auth-buttons" class="auth-buttons">
+                    <button id="login-btn" class="btn btn-outline">Login</button>
+                    <button id="register-btn" class="btn btn-primary">Register</button>
+                </div>
+                <div id="user-menu" class="user-menu hidden">
+                    <span id="user-name" class="user-name"></span>
+                    <button id="logout-btn" class="btn btn-outline">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        
+        <!-- Landing Page -->
+        <section id="landing-page" class="landing-page">
+            <div class="hero-section">
+                <div class="hero-content">
+                    <h1>Bridge the Gap Between Investors & Business People</h1>
+                    <p>Connect, Collaborate, and Create Success Stories Together</p>
+                    <div class="hero-buttons">
+                        <button id="hero-register-btn" class="btn btn-primary btn-large">Get Started</button>
+                        <button id="hero-learn-btn" class="btn btn-outline btn-large">Learn More</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="features-section">
+                <div class="container">
+                    <h2>Connect with the Right People</h2>
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <h3>For Investors</h3>
+                            <p>Find promising business opportunities and connect with entrepreneurs</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-lightbulb"></i>
+                            <h3>For Business People</h3>
+                            <p>Showcase your ideas and find the right investors for your venture</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-university"></i>
+                            <h3>For Bankers</h3>
+                            <p>Offer loan solutions and financial services to growing businesses</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-user-tie"></i>
+                            <h3>For Advisors</h3>
+                            <p>Provide expert guidance and solutions to business challenges</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Authentication Modal -->
+        <div id="auth-modal" class="modal hidden">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <div id="auth-forms">
+                    <!-- Login Form -->
+                    <form id="login-form" class="auth-form">
+                        <h2>Login to Bridge</h2>
+                        <div class="form-group">
+                            <label for="login-email">Email</label>
+                            <input type="email" id="login-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Password</label>
+                            <input type="password" id="login-password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">Login</button>
+                        <p class="form-switch">Don't have an account? <a href="#" id="switch-to-register">Register here</a></p>
+                    </form>
+
+                    <!-- Register Form -->
+                    <form id="register-form" class="auth-form hidden">
+                        <h2>Join Bridge</h2>
+                        <div class="form-group">
+                            <label for="register-name">Full Name</label>
+                            <input type="text" id="register-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-email">Email</label>
+                            <input type="email" id="register-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-password">Password</label>
+                            <input type="password" id="register-password" required minlength="6">
+                        </div>
+                        <div class="form-group">
+                            <label for="register-role">Role</label>
+                            <select id="register-role" required>
+                                <option value="">Select your role</option>
+                                <option value="investor">Investor</option>
+                                <option value="business_person">Business Person</option>
+                                <option value="banker">Banker</option>
+                                <option value="business_advisor">Business Advisor</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-company">Company/Organization (Optional)</label>
+                            <input type="text" id="register-company">
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">Register</button>
+                        <p class="form-switch">Already have an account? <a href="#" id="switch-to-login">Login here</a></p>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard-section" class="dashboard-section hidden">
+            <div class="dashboard-container">
+                <aside class="sidebar">
+                    <div class="sidebar-header">
+                        <h3 id="dashboard-title">Dashboard</h3>
+                    </div>
+                    <nav class="sidebar-nav">
+                        <ul id="sidebar-menu">
+                            <!-- Menu items will be populated by JavaScript based on user role -->
+                        </ul>
+                    </nav>
+                </aside>
+
+                <main class="dashboard-main">
+                    <div id="dashboard-content">
+                        <!-- Dashboard content will be loaded here -->
+                    </div>
+                </main>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Alert/Notification System -->
+    <div id="alert-container" class="alert-container"></div>
+
+    <!-- JavaScript Modules -->
+    <script src="src/config/firebase-config.js"></script>
+    <script src="src/utils/logger.js"></script>
+    <script src="src/utils/helpers.js"></script>
+    <script src="src/services/auth-service.js"></script>
+    <script src="src/services/data-service.js"></script>
+    <script src="src/components/alert-component.js"></script>
+    <script src="src/components/dashboard-components.js"></script>
+    <script src="src/auth/auth-manager.js"></script>
+    <script src="src/dashboard/dashboard-manager.js"></script>
+    <script src="public/js/main.js"></script>
+</body>
+</html>
